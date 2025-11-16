@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/tfu/tasks"
+           xmlns:tns="http://example.com/tfu/tasks"
+           elementFormDefault="qualified">
+
+    <!-- ====== Request ====== -->
+    <xs:element name="GetTasksByProjectRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="projectId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ====== Response ====== -->
+    <xs:element name="GetTasksByProjectResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="task" type="tns:TaskSoapDto" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ====== Task DTO ====== -->
+    <xs:complexType name="TaskSoapDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="status" type="xs:string"/>
+            <xs:element name="projectId" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
